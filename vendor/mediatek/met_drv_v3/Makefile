@@ -1,6 +1,7 @@
-extra_symbols := $(abspath $(O)/../mt6835-modules/vendor/mediatek/met_drv_v3/Module.symvers)
+MET_DRV_DIR := $(abspath $(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+extra_symbols := $(MET_DRV_DIR)/Module.symvers
 ifneq (,$(wildcard ../met_drv_secure_v3))
-	extra_symbols += $(abspath $(O)/../mt6835-modules/vendor/mediatek/met_drv_secure_v3/Module.symvers)
+	extra_symbols += $(abspath $(MET_DRV_DIR)/../met_drv_secure_v3/Module.symvers)
 endif
 
 all: PRIVATE_SYMBOLS := $(extra_symbols)

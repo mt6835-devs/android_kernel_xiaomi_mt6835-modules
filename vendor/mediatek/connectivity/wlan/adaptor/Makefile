@@ -1,4 +1,4 @@
-MTK_CONN_DIR := $(abspath $(dir $(abspath $(lastword $(MAKEFILE_LIST))))/../..)
+MTK_CONN_DIR := $(if $(O),$(abspath $(O)/../mt6835-modules/vendor/mediatek/connectivity),$(abspath $(dir $(abspath $(lastword $(MAKEFILE_LIST))))/../..))
 extra_symbols := $(MTK_CONN_DIR)/conninfra/Module.symvers
 extra_symbols += $(MTK_CONN_DIR)/common/Module.symvers
 

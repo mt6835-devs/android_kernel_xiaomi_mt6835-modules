@@ -26,7 +26,7 @@ define clean_kernel_modules
    +$(MAKE) -C $(KERNEL_SRC) M=$(M)/Build/$(1) clean
 endef
 
-MTK_CONN_DIR := $(abspath $(dir $(abspath $(lastword $(MAKEFILE_LIST))))/..)
+MTK_CONN_DIR := $(if $(O),$(abspath $(O)/../mt6835-modules/vendor/mediatek/connectivity),$(abspath $(dir $(abspath $(lastword $(MAKEFILE_LIST))))/..))
 ifneq ($(wildcard $(MTK_CONN_DIR)/common/Module.symvers),)
     extra_symbols := $(MTK_CONN_DIR)/common/Module.symvers
     $(info [fm_drv:Makefile] wmt ready)

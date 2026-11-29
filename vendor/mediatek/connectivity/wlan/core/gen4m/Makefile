@@ -57,7 +57,7 @@ ccflags-y += -DCONFIG_SUPPORT_OPENWRT
 endif
 
 ifeq ($(srctree),)
-    srctree := $(PWD)/kernel-5.15
+    srctree := $(if $(KERNEL_SRC),$(KERNEL_SRC),$(PWD)/kernel-5.15)
 endif
 
 ifndef TOP
@@ -1985,7 +1985,7 @@ else
 endif
 
 ifeq ($(KERNELRELEASE),)
-MTK_CONN_DIR := $(abspath $(CURDIR)/../..)
+MTK_CONN_DIR := $(if $(O),$(abspath $(O)/../mt6835-modules/vendor/mediatek/connectivity),$(abspath $(CURDIR)/../..))
 extra_symbols += $(MTK_CONN_DIR)/common/Module.symvers
 extra_symbols += $(MTK_CONN_DIR)/wlan/adaptor/build/connac1x/Module.symvers
 endif

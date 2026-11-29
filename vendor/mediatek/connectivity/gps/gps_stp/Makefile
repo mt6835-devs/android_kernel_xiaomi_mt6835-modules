@@ -1,6 +1,6 @@
 export AUTOCONF_H=$(O)/include/generated/autoconf.h
 
-extra_symbols := $(abspath $(dir $(abspath $(lastword $(MAKEFILE_LIST))))/../../common/Module.symvers)
+extra_symbols := $(if $(O),$(abspath $(O)/../mt6835-modules/vendor/mediatek/connectivity/common/Module.symvers),$(abspath $(dir $(abspath $(lastword $(MAKEFILE_LIST))))/../../common/Module.symvers))
 
 all: PRIVATE_SYSMBOLS := $(extra_symbols)
 all:
